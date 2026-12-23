@@ -1,6 +1,7 @@
 {
-  "versionCode": 4,
-  "versionName": "2.1",
-  "changelog": "• اضافه شدن سیستم آپدیت خودکار داخل برنامه\n• اصلاح دکمه برگشت گوشی\n• بهبود سرعت پخش شبکه‌ها",
-  "apkUrl": "https://github.com/8rrrreeee8/oshub-updates/raw/main/app-release.apk"
+  "versionCode": 6,
+  "versionName": "2.3",
+  "apkUrl": "https://github.com/8rrrreeee8/oshub-updates/releases/latest/download/app-release.apk",
+  "changelog": "• بهبود سرعت پخش و ظاهر Liquid Glass\n• رفع مشکل اتصال به اندروید اتو",
+  "forceUpdate": true
 }
