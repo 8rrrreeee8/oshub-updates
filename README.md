@@ -16,6 +16,7 @@
 * **تلویزیون و رادیو اینترنتی:** شبکه‌های صدا و سیما و ماهواره از لیست‌های M3U (iptv-org) با دسته‌بندی فارسی، جست‌وجو و علاقه‌مندی.
 * **مرورگر داخلی WebHub:** باز کردن سریع سایت‌های پرکاربرد با تلاش برای کاهش تبلیغات و پاپ‌آپ‌های مزاحم.
 * **کیلومترشمار عقربه‌ای GPS:** نمایش سرعت لحظه‌ای، حداکثر سرعت و مسافت طی‌شده در نمای داشبورد.
+* **تم روشن پیش‌فرض + تم تیره دلخواه:** برنامه (هم روی گوشی و هم روی مانیتور Android Auto) به‌صورت پیش‌فرض با تم **روشن** باز می‌شود؛ هر وقت خواستید از دکمه تم در نوار بالا یا بخش «تنظیمات ← تم برنامه» می‌توانید بین **روشن**، **تیره** و **همراه سیستم** انتخاب کنید. انتخاب شما ذخیره می‌شود.
 * **مدیریت از راه دور و آپدیت:** امکان تغییر بنر/پیکربندی و بررسی نسخه جدید از طریق مخزن `oshub-updates` (با قابلیت اجباری کردن آپدیت در صورت فعال بودن در تنظیمات سمت سرور).
 * **مدل آزمایشی و لایسنس:** دوره تست ۲۰ روزه رایگان با سیستم فعال‌سازی اختصاصی قفل‌شده روی دستگاه (در صورت نیاز به راهنمای خرید و پشتیبانی، از طریق کانال/پیج رسمی OSHub اقدام کنید).
 
@@ -92,6 +93,7 @@
 * **TV & Internet Radio:** Iranian (IRIB) and satellite channels from iptv-org M3U lists with Persian categories, search, and favorites.
 * **WebHub Browser:** Built-in browsing hub aimed at reducing intrusive ads and popups.
 * **Live GPS Speedometer:** Real-time speed, peak speed, and distance readout for dashboard views.
+* **Light theme by default + optional dark theme:** The app (phone and Android Auto head unit) opens in **light** mode by default. Anytime you want, switch between **Light**, **Dark** and **Follow system** from the theme button in the top bar or *Settings → App theme («تم برنامه»)*. Your choice is saved.
 * **Remote Config & Updates:** Update banners/configs and check for newer builds via `oshub-updates` (including server-controlled forced updates when enabled).
 * **Trial & Licensing:** 20-day free trial with device-bound activation keys (contact official OSHub channels for licensing details).
 
