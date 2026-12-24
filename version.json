@@ -1,7 +1,7 @@
 {
   "versionCode": 6,
   "versionName": "2.3",
-  "apkUrl": "https://github.com/8rrrreeee8/oshub-updates/releases/latest/download/app-release.apk",
+  "apkUrl": "https://github.com/8rrrreeee8/oshub-updates/releases/download/v2.3/app-release.apk",
   "changelog": "• بهبود سرعت پخش و ظاهر Liquid Glass\n• رفع مشکل اتصال به اندروید اتو",
   "forceUpdate": true
 }
