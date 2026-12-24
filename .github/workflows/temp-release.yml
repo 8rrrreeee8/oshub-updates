@@ -1,0 +1,37 @@
+name: Temp publish v2.3 release asset
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: apk-tmp
+          fetch-depth: 1
+      - name: Assemble APK
+        run: |
+          cat apk_parts/part_* > "$RUNNER_TEMP/app-release.apk"
+          ls -la "$RUNNER_TEMP/app-release.apk"
+          sha256sum "$RUNNER_TEMP/app-release.apk"
+          echo "8e3979749f5d4062a49938f2ea1d5011731cf6f4c9dd648862c57073ef40fa61  $RUNNER_TEMP/app-release.apk" | sha256sum -c -
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP"
+          gh release create v2.3 "$RUNNER_TEMP/app-release.apk" \
+            --repo 8rrrreeee8/oshub-updates \
+            --title "OSHub Player 2.3" \
+            --notes "OSHub Player نسخه ۲٫۳ (versionCode 6) — نسخهٔ فعلی برای آپدیت داخل برنامه.
+
+- بهبود سرعت پخش و ظاهر Liquid Glass
+- رفع مشکل اتصال به اندروید اتو
+
+فایل: app-release.apk — ۴۵٫۹ مگابایت"
+          gh release view v2.3 --repo 8rrrreeee8/oshub-updates --json tagName,assets --jq '{tagName, assets: [.assets[] | {name, size}]}'
