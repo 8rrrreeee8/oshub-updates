@@ -4,7 +4,7 @@
 
 **نسخه فعلی:** ۲.۳ (`versionCode 6`) · **بسته:** `com.mycar.player` · **حجم APK:** حدود ۴۵٫۸ مگابایت · **اندروید:** ۹ (API 28) و بالاتر
 
-📥 **دانلود آخرین نسخه:** [app-release.apk](https://github.com/8rrrreeee8/MyCarPlayer/releases/download/latest/app-release.apk)
+📥 **دانلود آخرین نسخه:** [app-release.apk](https://github.com/8rrrreeee8/oshub-updates/releases/latest/download/app-release.apk)
 
 > **نکته خیلی مهم درباره اندروید اتو:** نسخه‌های جدید Android Auto (از جمله ۱۷.x) فقط برنامه‌هایی را در لانچر مانیتور نشان می‌دهند که نصب‌کننده‌شان «Google Play Store» باشد. پس برای اجرا روی مانیتور ماشین، OSHub Player (و هر آپدیت آن) **باید با KingInstaller** نصب شود؛ نصب معمولی روی گوشی کار می‌کند ولی برنامه در لانچر Android Auto ظاهر نمی‌شود. راهنمای کامل در بخش [نصب با KingInstaller](#نصب-با-kinginstaller-برای-مانیتور-android-auto) آمده است.
 
@@ -57,7 +57,7 @@
 
 ### دانلود و نصب سریع
 
-1. فایل [app-release.apk](https://github.com/8rrrreeee8/MyCarPlayer/releases/download/latest/app-release.apk) را دانلود کنید (حدود ۴۵٫۸ مگابایت).
+1. فایل [app-release.apk](https://github.com/8rrrreeee8/oshub-updates/releases/latest/download/app-release.apk) را دانلود کنید (حدود ۴۵٫۸ مگابایت).
 2. **فقط برای استفاده روی گوشی:** همان APK را به‌روش عادی نصب کنید؛ همهٔ امکانات گوشی و «پیش‌نمایش داشبورد ماشین» کار می‌کند.
 3. **برای نمایش روی مانیتور Android Auto:** حتماً طبق راهنمای پایین با **KingInstaller** نصب کنید.
 
@@ -118,7 +118,7 @@ Android Auto در نسخه‌های جدید (از جمله ۱۷.x) فقط بر�
 
 مخزن [8rrrreeee8/oshub-updates](https://github.com/8rrrreeee8/oshub-updates) دو فایل دارد که برنامه از طریق GitHub می‌خواند:
 
-* **`version.json`** برای بررسی آپدیت: `versionCode`، `versionName`، `apkUrl` (لینک دانلود APK) و `changelog` (متن تغییرات) و `forceUpdate` (اجباری بودن آپدیت). فایل APK آپدیت از Releases همین مخزن (`releases/latest/download/app-release.apk`) یا از Releases مخزن اصلی قابل دریافت است.
+* **`version.json`** برای بررسی آپدیت: `versionCode`، `versionName`، `apkUrl` (لینک دانلود APK) و `changelog` (متن تغییرات) و `forceUpdate` (اجباری بودن آپدیت). فایل APK آپدیت از Releases همین مخزن (`releases/latest/download/app-release.apk`) دریافت می‌شود.
 * **`remote_config.json`** برای مدیریت از راه دور: `bannerTitle`، `bannerSubtitle`، `bannerUrl` (بنر صفحهٔ اصلی)، `iribM3u` و `satM3u` (آدرس لیست‌های شبکه‌ها).
 
 برای انتشار نسخهٔ جدید کافی است APK را در Releases بگذارید و `versionCode`/`versionName`/`changelog` را در `version.json` به‌روز کنید؛ برنامه‌های نصب‌شده در اولین اجرا یا با زدن «بررسی آپدیت» آن را می‌بینند.
@@ -140,8 +140,8 @@ Android Auto در نسخه‌های جدید (از جمله ۱۷.x) فقط بر�
 * **ویدیوی گوشی پخش نمی‌شود:** یک بار در برنامهٔ گوشی به «ویدیوهای من» بروید و اجازهٔ دسترسی به ویدیوها را بدهید.
 
 ### لینک‌های دانلود
-* **آخرین نسخهٔ OSHub Player (app-release.apk):** https://github.com/8rrrreeee8/MyCarPlayer/releases/download/latest/app-release.apk
-* **نسخه‌ها و تغییرات OSHub Player:** https://github.com/8rrrreeee8/MyCarPlayer/releases
+* **آخرین نسخهٔ OSHub Player (app-release.apk):** https://github.com/8rrrreeee8/oshub-updates/releases/latest/download/app-release.apk
+* **نسخه‌ها و تغییرات OSHub Player:** https://github.com/8rrrreeee8/oshub-updates/releases
 * **مخزن آپدیت و تنظیمات از راه دور:** https://github.com/8rrrreeee8/oshub-updates
 * **KingInstaller 2.6.3 (APK مستقیم):** https://github.com/fcaronte/KingInstaller/releases/download/2.6.3/KingInstaller-v2.6.3.apk
 * **KingInstaller (همهٔ نسخه‌ها):** https://github.com/fcaronte/KingInstaller/releases
@@ -159,7 +159,7 @@ Android Auto در نسخه‌های جدید (از جمله ۱۷.x) فقط بر�
 
 **Current version:** 2.3 (`versionCode 6`) · **Package:** `com.mycar.player` · **APK size:** about 45.8 MB · **Android:** 9 (API 28) and newer
 
-📥 **Download the latest build:** [app-release.apk](https://github.com/8rrrreeee8/MyCarPlayer/releases/download/latest/app-release.apk)
+📥 **Download the latest build:** [app-release.apk](https://github.com/8rrrreeee8/oshub-updates/releases/latest/download/app-release.apk)
 
 > **Important note about Android Auto:** Recent Android Auto versions (including 17.x) only list apps in the car launcher whose installer is the **Google Play Store**. To use OSHub Player on the head unit (and for every update), it **must be installed through KingInstaller**. A normal install works on the phone but the app will not appear in the Android Auto launcher. See [Installing with KingInstaller](#installing-with-kinginstaller-for-android-auto) below.
 
@@ -204,7 +204,7 @@ Android Auto در نسخه‌های جدید (از جمله ۱۷.x) فقط بر�
 
 ### Quick download and install
 
-1. Download [app-release.apk](https://github.com/8rrrreeee8/MyCarPlayer/releases/download/latest/app-release.apk) (about 45.8 MB).
+1. Download [app-release.apk](https://github.com/8rrrreeee8/oshub-updates/releases/latest/download/app-release.apk) (about 45.8 MB).
 2. **Phone use only:** install the APK normally; all phone features and the car dashboard preview work.
 3. **To show it on the Android Auto head unit:** install it with **KingInstaller** as described below.
 
@@ -265,7 +265,7 @@ The phone app includes a **"KingInstaller install guide"** screen with the same 
 
 [8rrrreeee8/oshub-updates](https://github.com/8rrrreeee8/oshub-updates) holds two files the app reads from GitHub:
 
-* **`version.json`** for update checks: `versionCode`, `versionName`, `apkUrl` (APK download link), `changelog` and `forceUpdate`. The APK itself is served from Releases (`releases/latest/download/app-release.apk` in that repo, or the main repo's Releases).
+* **`version.json`** for update checks: `versionCode`, `versionName`, `apkUrl` (APK download link), `changelog` and `forceUpdate`. The APK itself is served from Releases (`releases/latest/download/app-release.apk` in that repo).
 * **`remote_config.json`** for remote configuration: `bannerTitle`, `bannerSubtitle`, `bannerUrl` (home banner) and `iribM3u` / `satM3u` (channel list URLs).
 
 To publish a new version, upload the APK to Releases and bump `versionCode`, `versionName` and `changelog` in `version.json`; installed apps pick it up on launch or via "Check for updates".
@@ -287,8 +287,8 @@ To publish a new version, upload the APK to Releases and bump `versionCode`, `ve
 * **Phone videos will not play:** open "My Videos" once in the phone app and grant the video permission.
 
 ### Download links
-* **Latest OSHub Player (app-release.apk):** https://github.com/8rrrreeee8/MyCarPlayer/releases/download/latest/app-release.apk
-* **OSHub Player releases:** https://github.com/8rrrreeee8/MyCarPlayer/releases
+* **Latest OSHub Player (app-release.apk):** https://github.com/8rrrreeee8/oshub-updates/releases/latest/download/app-release.apk
+* **OSHub Player releases:** https://github.com/8rrrreeee8/oshub-updates/releases
 * **Update and remote config repo:** https://github.com/8rrrreeee8/oshub-updates
 * **KingInstaller 2.6.3 (direct APK):** https://github.com/fcaronte/KingInstaller/releases/download/2.6.3/KingInstaller-v2.6.3.apk
 * **KingInstaller (all releases):** https://github.com/fcaronte/KingInstaller/releases
