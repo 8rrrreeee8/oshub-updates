@@ -2,7 +2,7 @@
 
 [فارسی](#فارسی) | [English](#english)
 
-> **توجه درباره وضعیت فنی:** برخی جزئیات زیر (مثل نام دقیق گزینه‌ها در منوهای شیائومی/HyperOS یا نسخه‌های جدید Android Auto) ممکن است بسته به رام گوشی و آپدیت‌های گوگل کمی متفاوت باشد؛ و در نسخه‌های جدید اندروید، تغییر `Installer` همیشه روی همه دستگاه‌ها بدون محدودیت عمل نمی‌کند.
+> **توجه درباره وضعیت فنی:** Android Auto فقط برنامه‌ای را روی مانیتور نشان می‌دهد که «Installed by: Google Play Store» باشد و درخواست نصب آن از طرف نصب‌کننده سیستم باشد (نه shell). به همین دلیل نصب و آپدیت OSHub Player باید فقط با **KingInstaller** انجام شود. نام دقیق گزینه‌ها در منوهای شیائومی/HyperOS یا نسخه‌های جدید Android Auto ممکن است کمی متفاوت باشد.
 
 ---
 
@@ -11,8 +11,9 @@
 **OSHub Player** یک مرکز رسانه و همراه رانندگی برای گوشی‌های اندروید و مانیتور ماشین (**Android Auto**) است که برای استفاده روزمره، پخش محتوا و داشبورد رانندگی طراحی شده است. رابط کاربری آن با سبک شیشه‌ای (**Liquid Glass**)، بنر نئونی **OSHub**، مدیریت تنظیمات از راه دور از گیت‌هاب و کیلومترشمار زنده GPS شکل گرفته است.
 
 ### این برنامه دقیقاً چه کارهایی می‌کند؟
-* **تجربه یکپارچه گوشی و مانیتور ماشین:** دسترسی سریع به بخش‌های اصلی، پخش زنده/لیست‌های M3U و جابه‌جایی ساده بین علاقه‌مندی‌ها در فضای Android Auto.
+* **تجربه یکپارچه گوشی و مانیتور ماشین:** داشبورد ساده و خوانا روی مانیتور با سه بخش **پلیر**، **تلویزیون** و **وب‌هاب** و دکمه بازگشت در هر صفحه.
 * **پخش‌کننده ویدیوی حرفه‌ای:** کنترل نور و صدا با سوایپ عمودی، ادامه پخش از آخرین ثانیه، تایمر خواب (۱۵، ۳۰ و ۶۰ دقیقه)، تصویر در تصویر (PiP) و تنظیم سرعت پخش.
+* **تلویزیون و رادیو اینترنتی:** شبکه‌های صدا و سیما و ماهواره از لیست‌های M3U (iptv-org) با دسته‌بندی فارسی، جست‌وجو و علاقه‌مندی.
 * **مرورگر داخلی WebHub:** باز کردن سریع سایت‌های پرکاربرد با تلاش برای کاهش تبلیغات و پاپ‌آپ‌های مزاحم.
 * **کیلومترشمار عقربه‌ای GPS:** نمایش سرعت لحظه‌ای، حداکثر سرعت و مسافت طی‌شده در نمای داشبورد.
 * **مدیریت از راه دور و آپدیت:** امکان تغییر بنر/پیکربندی و بررسی نسخه جدید از طریق مخزن `oshub-updates` (با قابلیت اجباری کردن آپدیت در صورت فعال بودن در تنظیمات سمت سرور).
@@ -20,9 +21,9 @@
 
 ### پیش‌نیازها قبل از شروع
 * گوشی اندرویدی سازگار با **Android Auto** و کابل یا اتصال بی‌سیم سالم به مانیتور خودرو.
-* اتصال **Wi-Fi** پایدار روی گوشی (برای جفت‌سازی اشکال‌زدایی بی‌سیم در صورت استفاده از ابزارهای ADB).
 * فایل نصبی `app-release.apk` مربوط به آخرین نسخه **OSHub Player**.
-* در صورت وجود نسخه قدیمیِ نصب‌شده به‌صورت عادی، آمادگی برای حذف آن قبل از نصب با نصب‌کننده هدف.
+* دسترسی به اینترنت برای دانلود **KingInstaller** و (در صورت نیاز) **Shizuku-Next**.
+* اگر نسخه قدیمی OSHub Player نصب است، آمادگی برای حذف آن قبل از نصب مجدد با KingInstaller.
 
 ### مراحل دقیق نصب و راه‌اندازی (گام‌به‌گام)
 
@@ -31,62 +32,74 @@
 2. روی **Build number** (یا در گوشی‌های شیائومی/HyperOS روی نسخه سیستم‌عامل) حدود ۷ بار بزنید تا پیام فعال شدن حالت توسعه‌دهنده ظاهر شود.
 3. رمز قفل گوشی را در صورت درخواست وارد کنید.
 
-#### مرحله ۲: روشن کردن اشکال‌زدایی بی‌سیم (Wireless Debugging)
-1. گوشی را به شبکه Wi-Fi وصل کنید.
-2. به **Settings ← System ← Developer options** (یا مسیر معادل در برند گوشی شما) بروید.
-3. گزینه‌های **USB debugging** و **Wireless debugging** را روشن کنید. (در برخی رام‌ها برای جفت‌سازی بی‌سیم، فعال بودن گزینه امنیتی مرتبط با ADB هم لازم است.)
+#### مرحله ۲: دانلود و نصب KingInstaller (نسخه 2.6.3)
+1. فایل **KingInstaller-v2.6.3.apk** را از لینک پایین صفحه دانلود کنید.
+2. خود KingInstaller را می‌توانید به روش عادی نصب کنید؛ چون Android Auto قرار نیست او را نشان دهد، نصب عادی‌اش مشکلی ندارد.
+3. در صورت درخواست، اجازه نصب از منابع ناشناس را برای مرورگر/فایل‌منیجر فعال کنید.
 
-#### مرحله ۳: دانلود و آماده‌سازی App Manager (روش پیشنهادی)
-1. از لینک پایین، آخرین نسخه **App Manager** را دانلود و نصب کنید.
-2. برنامه را باز کنید و وارد **Settings** شوید.
-3. در بخش **Mode of operation** حالت **ADB / Wireless Debugging** را انتخاب کنید.
-4. اگر درخواست جفت‌سازی (Pairing) داد، وارد **Developer options ← Wireless debugging ← Pair device with pairing code** شوید و کد ۶ رقمی را وارد کنید تا اتصال برقرار شود.
+#### مرحله ۳: نصب OSHub Player با KingInstaller
+1. **KingInstaller** را باز کنید.
+2. دکمه **Select APK** را بزنید و فایل `app-release.apk` را انتخاب کنید.
+3. دکمه **Install** را لمس کنید و منتظر پایان نصب بمانید.
+4. ترتیب روش‌ها در KingInstaller: اول روش **Classic** (بدون هیچ سوئیچی). اگر Android Auto برنامه را قبول نکرد، **Shizuku Trick** را روشن کنید. اگر باز هم نشد، **Root Trick** (فقط برای گوشی روت‌شده).
+5. KingInstaller را طوری نصب می‌کند که سیستم و Android Auto آن را «نصب‌شده از Google Play Store» ببینند.
 
-#### مرحله ۴: تنظیم Installer و نصب مجدد OSHub Player
-1. در تنظیمات **App Manager** وارد بخش تنظیمات نصب/Installer شوید.
-2. نصب‌کننده پیش‌فرض را روی **Google Play Store (`com.android.vending`)** قرار دهید و مطمئن شوید گزینه دست‌کاری امضا یا **Sign APK** روشن نباشد تا امضای اصلی برنامه خراب نشود.
-3. اگر **OSHub Player** را از قبل نصب کرده‌اید، آن را **Uninstall** کنید.
-4. فایل `app-release.apk` را از طریق **App Manager** نصب کنید و پس از اتمام، در صورت امکان وضعیت نصب‌کننده را بررسی کنید.
+#### مرحله ۴: Shizuku / Shizuku-Next (فقط اگر Shizuku Trick لازم شد)
+1. اگر روش Classic جواب داد، این مرحله لازم نیست.
+2. برنامه **Shizuku-Next** را نصب کنید و سرویسش را **Start** کنید (اتصال بی‌سیم ADB یا روت).
+3. روی گوشی‌های شیائومی / POCO / Redmi حتماً در Developer options گزینه‌های **Install via USB** و **USB debugging (Security settings)** را روشن کنید، وگرنه نصب با Shizuku خطا می‌دهد.
+4. در KingInstaller سوئیچ **Shizuku Trick** را روشن کنید و دوباره مراحل نصب مرحله ۳ را انجام دهید.
 
 #### مرحله ۵: فعال‌سازی منابع ناشناس در Android Auto و تست در خودرو
 1. وارد تنظیمات **Android Auto** روی گوشی شوید.
-2. چندین بار روی **Version** بزنید تا **Developer settings** فعال شود.
+2. چندین بار روی **Version** بزنید تا **Developer settings** فعال شود (در بعضی نسخه‌ها حدود ده بار).
 3. از منوی سه‌نقطه بالا وارد **Developer settings** شوید و گزینه **Unknown sources** را روشن کنید.
-4. گوشی را به مانیتور ماشین وصل کنید و نمایش آیکون **OSHub Player** را بررسی کنید.
+4. گوشی را به مانیتور ماشین وصل کنید و نمایش آیکون **OSHub Player** و داشبورد آن را بررسی کنید.
 
-#### روش جایگزین: Shizuku
-اگر ترجیح می‌دهید از **Shizuku** استفاده کنید، پس از مراحل ۱ و ۲، برنامه **Shizuku** را با کد ۶ رقمی Pair و Start کنید تا وضعیت روی حالت در حال اجرا قرار بگیرد؛ سپس طبق جریان پیش‌بینی‌شده در راهنما برای دسترسی/نصب اقدام کنید.
+### آپدیت‌ها: فقط با KingInstaller
+* Android Auto فقط برنامه‌ای را نشان می‌دهد که نصب‌کننده‌اش Google Play Store باشد؛ پس **هر نسخه جدید را هم باید با KingInstaller نصب کنید**.
+* دکمه آپدیت داخل برنامه طوری تنظیم شده که اگر KingInstaller نصب باشد، فایل آپدیت را مستقیم به KingInstaller می‌دهد.
+* اگر APK را دستی از مرورگر دانلود کردید، آن را از داخل KingInstaller (**Select APK**) نصب کنید، نه با نصب‌کننده معمولی؛ در غیر این صورت برنامه از روی مانیتور غیب می‌شود.
+* راهنمای کامل و وضعیت زنده دستگاه (نصب بودن KingInstaller، Shizuku و منبع نصب فعلی) داخل خود برنامه در بخش **راهنمای نصب با KingInstaller** موجود است.
 
 ### عیب‌یابی سریع
-* **عدم شناسایی در Android Auto:** مطمئن شوید *Unknown sources* روشن است، نسخه قبلی بدون تداخل پاک شده و Android Auto یک بار ری‌استارت شده است.
-* **قطع شدن اتصال ADB بی‌سیم:** وای‌فای را بررسی کنید، *Wireless debugging* را خاموش/روشن کنید و در صورت نیاز دوباره Pair بگیرید.
-* **خطای امضا یا نصب نشدن:** فایل APK را مجدداً از منبع معتبر دانلود کنید و از خاموش بودن گزینه‌های تغییر امضا مطمئن شوید.
+* **عدم شناسایی در Android Auto:** مطمئن شوید *Unknown sources* روشن است، برنامه با KingInstaller نصب شده و Android Auto یک بار ری‌استارت شده است.
+* **بعد از آپدیت، برنامه از روی مانیتور غیب شد:** یعنی نسخه جدید با نصب‌کننده معمولی/Shell نصب شده؛ آن را حذف و دوباره با KingInstaller نصب کنید.
+* **خطای App not installed:** نسخه قدیمی را کامل حذف کنید، فضای کافی حافظه را چک کنید و دوباره با KingInstaller نصب کنید.
+* **KingInstaller خطای دسترسی یا Shizuku داد:** Shizuku را باز و Start کنید، دسترسی KingInstaller را در Shizuku تأیید کنید؛ برای شیائومی گزینه‌های USB نصب را فعال کنید. اول روش Classic را امتحان کنید.
+* **در Android Auto گزینه Unknown sources پیدا نمی‌شود:** در تنظیمات Android Auto روی Version ده بار بزنید تا Developer settings فعال شود؛ اگر باز هم نبود، Android Auto را در Settings ← Apps به‌روزرسانی/ری‌استارت کنید.
 
 ### لینک دانلود برنامه‌های مورد نیاز
-* **App Manager (پیشنهادی):** https://github.com/MuntashirAkon/AppManager/releases
-* **Shizuku (جایگزین):** https://github.com/RikkaApps/Shizuku/releases
+* **KingInstaller 2.6.3 (APK مستقیم):** https://github.com/fcaronte/KingInstaller/releases/download/2.6.3/KingInstaller-v2.6.3.apk
+* **KingInstaller (همه نسخه‌ها):** https://github.com/fcaronte/KingInstaller/releases
+* **Shizuku-Next:** https://github.com/rushiranpise/Shizuku-Next/releases
+* **Shizuku (اصلی):** https://github.com/RikkaApps/Shizuku/releases
+* **آخرین نسخه OSHub Player (app-release.apk):** https://github.com/8rrrreeee8/MyCarPlayer/releases/download/latest/app-release.apk
 * **مخزن آپدیت و نسخه‌های OSHub:** https://github.com/8rrrreeee8/oshub-updates/releases
+* **راهنمای متنی KingInstaller:** https://blog.aahacks.com/kinginstaller/
 
 ---
 
 ## English
 
-> **Technical Note:** Exact menu labels (especially on Xiaomi/HyperOS or newer Android Auto builds) can vary, and installer/ADB workflows do not behave identically on every Android version or OEM skin.
+> **Technical Note:** Android Auto only lists apps whose installer is the Play Store (`com.android.vending`) and whose install request comes from the system installer, not from shell. That is why OSHub Player must be installed and updated through **KingInstaller** only. Exact menu labels (especially on Xiaomi/HyperOS or newer Android Auto builds) can vary.
 
 **OSHub Player** is an all-in-one media hub and driving companion for Android phones and **Android Auto** head units, featuring a **Liquid Glass** UI, **OSHub** neon branding, GitHub-backed remote configuration, and a live GPS speedometer.
 
 ### What It Does
-* **Phone & Head Unit Continuity:** Quick access to media hubs, M3U/stream workflows, and favorite switching inside Android Auto.
+* **Phone & Head Unit Continuity:** A clean dashboard on the car monitor with **Player**, **TV**, and **Web Hub** sections and a back button on every screen.
 * **Pro Video Player:** Vertical swipe gestures for brightness and volume, resume playback, sleep timer (15/30/60 min), PiP, and playback speed control.
+* **TV & Internet Radio:** Iranian (IRIB) and satellite channels from iptv-org M3U lists with Persian categories, search, and favorites.
 * **WebHub Browser:** Built-in browsing hub aimed at reducing intrusive ads and popups.
 * **Live GPS Speedometer:** Real-time speed, peak speed, and distance readout for dashboard views.
 * **Remote Config & Updates:** Update banners/configs and check for newer builds via `oshub-updates` (including server-controlled forced updates when enabled).
 * **Trial & Licensing:** 20-day free trial with device-bound activation keys (contact official OSHub channels for licensing details).
 
 ### Prerequisites
-* An Android device supporting **Android Auto** and a reliable wired or wireless connection.
-* Stable **Wi-Fi** for wireless ADB pairing steps.
-* Latest `app-release.apk` build of **OSHub Player**.
+* An Android device supporting **Android Auto** and a reliable wired or wireless connection to the head unit.
+* The latest `app-release.apk` build of **OSHub Player**.
+* Internet access to download **KingInstaller** and, if needed, **Shizuku-Next**.
+* Be ready to uninstall any previous standard install of OSHub Player before installing with KingInstaller.
 
 ### Step-by-Step Installation & Setup
 
@@ -94,34 +107,48 @@
 1. Go to **Settings ← About phone**.
 2. Tap **Build number** (or OS/MIUI version on Xiaomi/HyperOS devices) 7 times until Developer Options are unlocked.
 
-#### Step 2: Enable Wireless Debugging
-1. Connect the phone to Wi-Fi.
-2. Open **Developer options** and enable **USB debugging** and **Wireless debugging**.
+#### Step 2: Download & Install KingInstaller (v2.6.3)
+1. Download **KingInstaller-v2.6.3.apk** from the link below.
+2. Install KingInstaller itself normally; Android Auto does not need to list it, so a normal install is fine.
+3. Allow "install unknown apps" for your browser/file manager if prompted.
 
-#### Step 3: Install & Pair App Manager (Recommended)
-1. Download and install **App Manager** from the link below.
-2. Open **Settings** inside App Manager and set **Mode of operation** to **ADB / Wireless Debugging**.
-3. Pair using the 6-digit code from **Wireless debugging ← Pair device with pairing code** if prompted.
+#### Step 3: Install OSHub Player with KingInstaller
+1. Open **KingInstaller**.
+2. Tap **Select APK** and choose `app-release.apk`.
+3. Tap **Install** and wait for it to finish.
+4. Method order in KingInstaller: try **Classic** first (no switches). If Android Auto still does not list the app, enable **Shizuku Trick**. If that fails too, try **Root Trick** (rooted phones only).
+5. KingInstaller installs the APK so the system and Android Auto see it as "installed from Google Play Store".
 
-#### Step 4: Configure Installer & Reinstall OSHub Player
-1. In **App Manager** settings, open the installer options.
-2. Set the installer app to **Google Play Store (`com.android.vending`)** and keep any re-signing/APK-signing toggle off so the original signature stays intact.
-3. Uninstall any previous standard install of **OSHub Player**, then install `app-release.apk` via **App Manager**.
+#### Step 4: Shizuku / Shizuku-Next (only if Shizuku Trick is needed)
+1. Skip this step if the Classic method worked.
+2. Install **Shizuku-Next** and start its service (wireless ADB or root).
+3. On Xiaomi / POCO / Redmi phones, enable **Install via USB** and **USB debugging (Security settings)** in Developer options, otherwise installation through Shizuku fails.
+4. Enable the **Shizuku Trick** switch in KingInstaller and repeat the install steps from Step 3.
 
-#### Step 5: Enable Unknown Sources in Android Auto
+#### Step 5: Enable Unknown Sources in Android Auto & Test
 1. Open **Android Auto** settings on your phone.
-2. Tap **Version** repeatedly to unlock **Developer settings**.
-3. Open the top-right menu **← Developer settings** and enable **Unknown sources**, then reconnect to your head unit.
+2. Tap **Version** repeatedly to unlock **Developer settings** (about 10 taps on newer builds).
+3. Open the top-right menu **← Developer settings** and enable **Unknown sources**.
+4. Connect the phone to the head unit and confirm the **OSHub Player** icon and dashboard appear.
 
-#### Alternative: Shizuku
-After Steps 1–2, pair and start **Shizuku** so the service is running, then follow the in-app/guided activation flow.
+### Updates: Always Through KingInstaller
+* Android Auto only shows apps whose installer is the Play Store, so **every new version must be installed through KingInstaller as well**.
+* The in-app update button is wired to hand the downloaded APK directly to KingInstaller when it is installed.
+* If you download the APK manually in a browser, install it from inside KingInstaller (**Select APK**), never with the stock package installer; otherwise the app disappears from the head unit.
+* A full guide with live device checks (KingInstaller installed, Shizuku status, current installer attribution) is available inside the app under **راهنمای نصب با KingInstaller**.
 
 ### Quick Troubleshooting
-* **Not showing on head unit:** Verify **Unknown sources**, remove conflicting installs, and restart Android Auto.
-* **ADB drops:** Re-toggle **Wireless debugging** on the same Wi-Fi network and re-pair.
-* **Install/signature errors:** Re-download the APK and ensure signature modification is disabled.
+* **Not showing on head unit:** Verify **Unknown sources** is on, the app was installed with KingInstaller, and restart Android Auto.
+* **App vanished after an update:** The new version was installed by the stock installer/shell; uninstall it and reinstall through KingInstaller.
+* **"App not installed" error:** Fully uninstall the old version, free some storage, and retry with KingInstaller.
+* **KingInstaller permission/Shizuku error:** Open Shizuku and start it, approve KingInstaller in Shizuku, and on Xiaomi enable both USB install options. Try Classic first.
+* **Cannot find Unknown sources in Android Auto:** Tap **Version** ~10 times in Android Auto settings to unlock Developer settings; if it still does not appear, update/restart Android Auto from Settings ← Apps.
 
 ### Required Tools & Download Links
-* **App Manager (Recommended):** https://github.com/MuntashirAkon/AppManager/releases
-* **Shizuku (Alternative):** https://github.com/RikkaApps/Shizuku/releases
+* **KingInstaller 2.6.3 (direct APK):** https://github.com/fcaronte/KingInstaller/releases/download/2.6.3/KingInstaller-v2.6.3.apk
+* **KingInstaller (all releases):** https://github.com/fcaronte/KingInstaller/releases
+* **Shizuku-Next:** https://github.com/rushiranpise/Shizuku-Next/releases
+* **Shizuku (original):** https://github.com/RikkaApps/Shizuku/releases
+* **Latest OSHub Player (app-release.apk):** https://github.com/8rrrreeee8/MyCarPlayer/releases/download/latest/app-release.apk
 * **OSHub Updates & Releases:** https://github.com/8rrrreeee8/oshub-updates/releases
+* **KingInstaller written guide:** https://blog.aahacks.com/kinginstaller/
